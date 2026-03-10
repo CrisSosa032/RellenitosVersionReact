@@ -1,0 +1,18 @@
+const express = require('express');
+const cors = require('cors');
+const menuRoutes = require('./routes/menuRoutes');
+require('dotenv').config();
+
+const app = express();
+
+// Middlewares
+app.use(cors()); // Permite que React (en otro puerto) hable con Node
+app.use(express.json()); // Permite recibir datos en formato JSON
+
+// Rutas
+app.use('/api', menuRoutes);
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+    console.log(`🚀 Servidor corriendo en http://localhost:${PORT}`);
+});
