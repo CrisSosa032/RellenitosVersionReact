@@ -1,26 +1,18 @@
-const sql = require('mssql');
-require('dotenv').config();
+const sql = require('mssql/msnodesqlv8'); // Usamos la versión específica para Windows
 
 const dbConfig = {
-    server: process.env.SQL_SERVER,
-    database: process.env.SQL_DATABASE,
-    options: {
-        encrypt: true, // Si usas Azure o local con SSL
-        trustServerCertificate: true, // Necesario para desarrollo local
-        trustedConnection: true // ESTO activa la Autenticación de Windows
-    },
-    driver: 'msnodesqlv8' // Driver específico para Windows Auth sin usuario/pass
+    // IMPORTANTE: Cambiá DESKTOP-524VOSG\\CRISTIANSOSA por lo que usás en Management Studio
+    connectionString: 'Driver={ODBC Driver 17 for SQL Server};Server=DESKTOP-524VOSG\\CRISTIANSOSA;Database=RellenitosDB;Trusted_Connection=yes;',
 };
 
 const poolPromise = new sql.ConnectionPool(dbConfig)
     .connect()
     .then(pool => {
-        console.log('✅ Conectado a SQL Server (RellenitosDB)');
+        console.log('✅ ¡CONECTADO! RellenitosDB está lista para recibir pedidos.');
         return pool;
     })
     .catch(err => {
-        console.error('❌ Error de conexión a SQL:', err);
-        process.exit(1);
+        console.error('❌ Error de conexión:', err);
     });
 
 module.exports = { sql, poolPromise };

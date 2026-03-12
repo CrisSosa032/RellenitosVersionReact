@@ -15,4 +15,23 @@ const getMenu = async (req, res) => {
     }
 };
 
-module.exports = { getMenu };
+// Vamos a obtener todos los datos para poder ocuparlos en nuestro menu modal
+// En el controlador de productos/menú
+const getMenuParaModal = async (req, res) => {
+    try {
+        const pool = await poolPromise;
+        const categorias = await pool.request().query('SELECT * FROM Categorias');
+        const productos = await pool.request().query('SELECT * FROM Productos');
+        
+        res.json({
+            categorias: categorias.recordset,
+            productos: productos.recordset
+        });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+};
+
+module.exports = { getMenu, getMenuParaModal };
+
+
